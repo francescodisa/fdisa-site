@@ -16,13 +16,28 @@ let last=scrollY,tick=false;
 function frame(){
   const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
   if(prog)prog.style.transform=`scaleX(${h>0?y/h:0})`;
-  if(nav&&!document.body.classList.contains('lb-on')){nav.classList.toggle('up',y>last&&y>200);}
+  if(nav&&!document.body.classList.contains('lb-on')&&!nav.classList.contains('open')){nav.classList.toggle('up',y>last&&y>200);}
   last=y;
   if(!still)par.forEach(p=>{const b=p.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;
     const k=(b.top+b.height/2-innerHeight/2)/innerHeight;const im=p.querySelector('img');if(im&&p.classList.contains('vis'))im.style.translate=`0 ${(-k*5).toFixed(2)}%`});
   reveal();tick=false}
 addEventListener('resize',()=>requestAnimationFrame(frame));
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});frame();
+
+/* menu su mobile: il pulsante apre e chiude il pannello delle voci */
+const box=nav&&nav.querySelector('.links');
+if(box){box.id='nav-links';[...box.children].forEach((a,i)=>a.style.setProperty('--i',i));
+  const bt=document.createElement('button');bt.className='burger';bt.type='button';
+  bt.setAttribute('aria-controls','nav-links');bt.innerHTML='<span>Menu</span><i aria-hidden="true"></i>';
+  nav.appendChild(bt);const mq=matchMedia('(max-width:700px)');
+  const set=o=>{nav.classList.toggle('open',o);bt.setAttribute('aria-expanded',o);bt.firstChild.textContent=o?'Close':'Menu';
+    if(mq.matches)box.toggleAttribute('inert',!o);else box.removeAttribute('inert')};
+  set(false);
+  bt.onclick=()=>set(!nav.classList.contains('open'));
+  box.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){set(false);bt.focus()}});
+  document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))set(false)});
+  mq.addEventListener('change',()=>set(false));}
 
 /* scaffale dei libri */
 const sh=document.querySelector('.shelf');
