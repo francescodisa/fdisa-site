@@ -198,3 +198,43 @@ footer{border-top:1px solid var(--rule)}
 .also-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.5rem clamp(1.5rem,3vw,3rem);margin-top:1rem}
 .also-g .label{display:block;margin-bottom:.6em}
 .also-g .lst .n{display:block;color:var(--soft);font-size:.92em;margin-top:.15em}
+
+/* =====================================================================
+   MENU SU MOBILE
+   Sotto i 700px le voci escono dalla barra e si aprono in un pannello a tutta
+   larghezza dal pulsante «Menu». Senza JavaScript resta la barra scorrevole.
+   ===================================================================== */
+.burger{display:none}
+@media (max-width:700px){
+  .js nav{gap:.8em}
+  .js nav .home{margin-right:auto}
+  .js nav .burger{all:unset;cursor:pointer;order:9;flex:none;display:inline-flex;align-items:center;gap:.6em;
+    border:1.5px solid var(--ink);border-radius:999px;padding:.35em .9em;font-family:var(--mono);font-size:1em;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+  .js nav .burger:focus-visible{outline:3px solid var(--mid);outline-offset:3px}
+  .burger i{position:relative;width:1.3em;height:.6em}
+  .burger i::before,.burger i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;
+    transition:transform .35s var(--ease),top .35s var(--ease)}
+  .burger i::before{top:0}.burger i::after{top:calc(100% - 1.5px)}
+  nav.open .burger i::before{top:calc(50% - .75px);transform:rotate(45deg)}
+  nav.open .burger i::after{top:calc(50% - .75px);transform:rotate(-45deg)}
+  nav.open .burger{background:var(--ink);color:var(--bg)}
+  .js nav{padding-block:.6em;font-size:.7em}
+  .js nav .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;overflow:visible;
+    background:var(--bg);border-bottom:1px solid var(--ink);padding:.4rem var(--gut) 1.6rem;
+    max-height:calc(100dvh - 3.5rem);overflow-y:auto;
+    visibility:hidden;opacity:0;transform:translateY(-.6rem);
+    transition:opacity .3s var(--ease),transform .35s var(--ease),visibility 0s linear .35s}
+  nav.open .links{visibility:visible;opacity:1;transform:none;transition:opacity .3s var(--ease),transform .35s var(--ease)}
+  .js nav .links a{font-family:var(--display);font-size:clamp(1.9rem,9vw,2.6rem);font-weight:500;letter-spacing:-.01em;
+    text-transform:none;color:var(--ink2);padding-block:.32em;border-bottom:1px solid var(--rule);
+    display:flex;justify-content:space-between;align-items:baseline;
+    opacity:0;transform:translateY(.5rem);transition:opacity .4s var(--ease),transform .45s var(--ease),color .3s}
+  .js nav .links a:last-child{border-bottom:0}
+  nav.open .links a{opacity:1;transform:none;transition-delay:calc(var(--i,0) * 45ms)}
+  .js nav .links a.on{color:var(--ink);border-bottom-color:var(--rule)}
+  .js nav .links a.on::after{content:"●";font-size:.32em;color:var(--ink)}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){
+  .js nav .links,.js nav .links a{transform:none!important;transition:none!important}
+}
