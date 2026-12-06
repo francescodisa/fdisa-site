@@ -52,6 +52,15 @@ function openHash(){const d=location.hash&&document.querySelector(location.hash)
 addEventListener('hashchange',openHash);openHash();
 $$('.oi a').forEach(a=>a.addEventListener('click',()=>setTimeout(openHash,0)));
 
+/* trailer: YouTube si carica solo al clic, dal dominio senza cookie */
+$$('a.yt[data-yt]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+  const v=document.createElement('div');v.className='still ytv';
+  const f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1';
+  f.title=a.getAttribute('aria-label').replace('Play the ','');
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+  v.appendChild(f);a.replaceWith(v);f.focus()}));
+
 $$('figure img').forEach(i=>i.addEventListener('error',()=>i.closest('figure').classList.add('missing')));
 })();
 
